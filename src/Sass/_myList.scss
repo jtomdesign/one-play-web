@@ -1,0 +1,118 @@
+.my-list {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 30%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 1);
+
+  @media screen and (max-width: 768px) {
+    width: 100%;
+  }
+  transition: all 0.3s ease;
+
+  p {
+    color: $text-color;
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+  }
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid $dark-grey;
+    h1 {
+      color: $text-color;
+      font-size: 1.2rem;
+      font-family: "Fugaz One", sans-serif;
+      text-transform: uppercase;
+    }
+    .icon {
+      color: $text-color;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+  }
+
+  .list-container {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    overflow-x: auto;
+    transition: transform 0.2s;
+    padding: 10px 20px;
+    .movie-card {
+      position: relative;
+      //   overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid $dark-grey;
+      height: 150px;
+      width: 95%;
+      cursor: pointer;
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      background-color: $dark-grey;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      cursor: pointer;
+      .image {
+        width: 90px;
+        height: 100%;
+        border-radius: 5px;
+        // img {
+        //   width: 100%;
+        //   border-radius: 5px;
+        // }
+      }
+      .movie-title {
+        flex: 1;
+        padding: 1rem;
+        font-size: 1rem;
+        color: $text-color;
+        text-align: start;
+      }
+
+      &:hover {
+        transform: scale(1.01);
+      }
+      .delete-icon {
+        top: 5px;
+        right: 10px;
+        color: $text-color;
+        font-size: 1.2rem;
+        margin-right: 15px;
+        cursor: pointer;
+        padding: 10px;
+      }
+      .my-rate {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        right: -55px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background-color: $background-color;
+        font-size: 0.9rem;
+        color: $text-color;
+        font-weight: 600;
+        // padding: 20px;
+        width: 55px;
+        height: 55px;
+        border-radius: 80px;
+      }
+    }
+  }
+}
+.hide-list {
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+}

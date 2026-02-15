@@ -1,0 +1,72 @@
+.movies {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  .movie {
+    width: 19%;
+    margin: 0.5%;
+
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    &:hover {
+      background-color: $dark-grey;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transform: scale(1.02);
+      transition: all 0.3s ease-in-out;
+    }
+    .poster {
+      border-radius: 10px;
+      width: 100%;
+      object-fit: cover;
+      position: relative;
+      img {
+        width: 100%;
+        display: block;
+      }
+      .rating {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 3px 6px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+    }
+    .movie-info {
+      display: flex;
+      justify-content: space-between;
+
+      margin-top: 0.5rem;
+      text-align: center;
+      h3 {
+        font-size: 0.85rem;
+        color: $text-color;
+        text-align: start;
+        width: 75%;
+      }
+      p {
+        display: inline-block;
+        font-size: 0.7rem;
+        color: $dark-grey;
+        background-color: $secondary-color;
+        font-weight: 700;
+        padding: 5px;
+        border-radius: 5px;
+        height: 25px;
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .movie {
+      width: 45%;
+      margin: 2%;
+    }
+  }
+}
